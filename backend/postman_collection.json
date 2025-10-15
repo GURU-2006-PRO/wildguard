@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "Tadoba Forest Guardian API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"ranger@example.com\",\n    \"password\": \"password123\",\n    \"name\": \"Test Ranger\",\n    \"role\": \"ranger\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"ranger@example.com\",\n    \"password\": \"password123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "item": [
+        {
+          "name": "Update Location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/locations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "locations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"latitude\": 20.1234,\n    \"longitude\": 79.5678,\n    \"timestamp\": \"{{$timestamp}}\",\n    \"accuracy\": 10.0,\n    \"altitude\": 450.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Nearby Locations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/locations/nearby?lat=20.1234&lon=79.5678&radius=5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "locations", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "20.1234"
+                },
+                {
+                  "key": "lon",
+                  "value": "79.5678"
+                },
+                {
+                  "key": "radius",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incidents",
+      "item": [
+        {
+          "name": "Report Incident",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/incidents",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "incidents"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"type\": \"wildlife_sighting\",\n    \"latitude\": 20.1234,\n    \"longitude\": 79.5678,\n    \"description\": \"Tiger spotted near water body\",\n    \"timestamp\": \"{{$timestamp}}\",\n    \"animalSpecies\": \"Tiger\",\n    \"estimatedCount\": 1\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
